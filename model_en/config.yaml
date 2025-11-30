@@ -1,0 +1,160 @@
+K_step: 1000
+accumulate_grad_batches: 1
+audio_sample_rate: 44100
+backbone_type: wavenet
+base_config: []
+binarization_args:
+  num_workers: 0
+  prefer_ds: false
+  shuffle: true
+binarizer_cls: preprocessing.variance_binarizer.VarianceBinarizer
+binary_data_dir: model_en/binary
+breathiness_db_max: -20.0
+breathiness_db_min: -96.0
+breathiness_smooth_width: 0.12
+clip_grad_norm: 1
+dataloader_prefetch_factor: 2
+dataset_size_key: lengths
+dictionary: dictionaries/custom_dict.txt
+diff_accelerator: ddim
+diff_speedup: 10
+diffusion_type: reflow
+dropout: 0.1
+ds_workers: 4
+dur_prediction_args:
+  arch: fs2
+  dropout: 0.1
+  hidden_size: 512
+  kernel_size: 3
+  lambda_pdur_loss: 0.3
+  lambda_sdur_loss: 3.0
+  lambda_wdur_loss: 1.0
+  log_offset: 1.0
+  loss_type: mse
+  num_layers: 5
+enc_ffn_kernel_size: 9
+enc_layers: 4
+energy_db_max: -12.0
+energy_db_min: -96.0
+energy_smooth_width: 0.12
+f0_max: 1100
+f0_min: 65
+ffn_act: gelu
+fft_size: 2048
+finetune_ckpt_path: null
+finetune_enabled: false
+finetune_ignored_params:
+- model.spk_embed
+- model.fs2.txt_embed
+- model.fs2.encoder.embed_tokens
+finetune_strict_shapes: true
+freezing_enabled: false
+frozen_params: []
+glide_embed_scale: 11.31370849898476
+glide_types:
+- up
+- down
+hidden_size: 256
+hnsep: vr
+hnsep_ckpt: checkpoints/vr/model.pt
+hop_size: 512
+lambda_dur_loss: 1.0
+lambda_pitch_loss: 1.0
+lambda_var_loss: 1.0
+log_interval: 100
+lr_scheduler_args:
+  gamma: 0.75
+  scheduler_cls: torch.optim.lr_scheduler.StepLR
+  step_size: 10000
+main_loss_log_norm: true
+main_loss_type: l2
+max_batch_frames: 80000
+max_batch_size: 48
+max_beta: 0.02
+max_updates: 160000
+max_val_batch_frames: 60000
+max_val_batch_size: 1
+melody_encoder_args:
+  enc_layers: 4
+  hidden_size: 128
+midi_smooth_width: 0.06
+nccl_p2p: true
+num_ckpt_keep: 5
+num_heads: 2
+num_sanity_val_steps: 1
+num_spk: 2
+num_valid_plots: 10
+optimizer_args:
+  beta1: 0.9
+  beta2: 0.98
+  lr: 0.0006
+  optimizer_cls: torch.optim.AdamW
+  weight_decay: 0
+pe: parselmouth
+pe_ckpt: null
+permanent_ckpt_interval: 10000
+permanent_ckpt_start: 80000
+pitch_prediction_args:
+  dilation_cycle_length: 5
+  pitd_clip_max: 12.0
+  pitd_clip_min: -12.0
+  pitd_norm_max: 8.0
+  pitd_norm_min: -8.0
+  repeat_bins: 64
+  residual_channels: 256
+  residual_layers: 20
+pl_trainer_accelerator: auto
+pl_trainer_devices: auto
+pl_trainer_num_nodes: 1
+pl_trainer_precision: 16-mixed
+pl_trainer_strategy:
+  find_unused_parameters: false
+  name: auto
+  process_group_backend: nccl
+predict_breathiness: false
+predict_dur: true
+predict_energy: false
+predict_pitch: false
+predict_tension: true
+predict_voicing: false
+raw_data_dir:
+- /content/raw_data/diffsinger_db/TIGER_DATA_DISTRIB
+- /content/raw_data/diffsinger_db/data
+rel_pos: true
+sampler_frame_count_grid: 6
+sampling_algorithm: euler
+sampling_steps: 20
+schedule_type: linear
+sort_by_len: true
+speakers:
+- TIGER_DATA_DISTRIB
+- data
+spk_ids: []
+task_cls: training.variance_task.VarianceTask
+tension_logit_max: 10.0
+tension_logit_min: -10.0
+tension_smooth_width: 0.12
+test_prefixes:
+- 0:tiger_025_seg008
+- 0:tiger_004_seg001
+- 0:tiger_003_seg001
+- 1:tiger_025_seg008
+- 1:tiger_004_seg001
+- 1:tiger_003_seg001
+time_scale_factor: 1000
+timesteps: 1000
+use_glide_embed: false
+use_melody_encoder: false
+use_pos_embed: true
+use_spk_id: true
+val_check_interval: 2000
+variances_prediction_args:
+  dilation_cycle_length: 4
+  residual_channels: 192
+  residual_layers: 10
+  total_repeat_bins: 48
+voicing_db_max: -12.0
+voicing_db_min: -96.0
+voicing_smooth_width: 0.12
+win_size: 2048
+work_dir: model_en
